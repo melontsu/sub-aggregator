@@ -42,7 +42,8 @@ def q(text) -> str:
 # (name, raw url, cap; cap=0 means take everything parseable)
 EXTRA_SOURCES = [
     ("nomorewalls", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt", 0),
-    ("barry-far", "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_base64_Sub.txt", 250),
+    ("barry-far-trojan", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/trojan.txt", 0)
+    ("barry-far-vless", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/vless.txt", 500),
 ]
 
 ALLOWED_SCHEMES = {"ss", "vmess", "trojan", "vless", "hysteria2", "hy2", "tuic"}
