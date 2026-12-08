@@ -42,8 +42,8 @@ def q(text) -> str:
 # (name, raw url, cap; cap=0 means take everything parseable)
 EXTRA_SOURCES = [
     ("nomorewalls", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt", 0),
-    ("barry-far-trojan", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/trojan.txt", 200),
-    ("barry-far-vless", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/vless.txt", 200),
+    ("barry-far-trojan", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/trojan.txt", -1),
+    ("barry-far-vless", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/vless.txt", -1),
 ]
 
 ALLOWED_SCHEMES = {"trojan", "vless", "hysteria2", "hy2", "tuic"}
@@ -146,7 +146,11 @@ def collect_extra_links(own_links, local_files=None):
             else:
                 text = fetch_text(url)
             links = parse_subscription(text)
-            picked = sample_evenly(links, cap)
+            if cap == 0:
+                picked = links
+            else:
+                dynamic_cap = max(100, min(500, len(links) // 10))
+                picked = sample_evenly(links, dynamic_cap)
             added = 0
             junk = 0
             for ln in picked:
