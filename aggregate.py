@@ -46,7 +46,7 @@ EXTRA_SOURCES = [
     ("barry-far-vless", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/vless.txt", 200),
 ]
 
-ALLOWED_SCHEMES = {"ss", "vmess", "trojan", "vless", "hysteria2", "hy2", "tuic"}
+ALLOWED_SCHEMES = {"trojan", "vless", "hysteria2", "hy2", "tuic"}
 
 
 def parse_subscription(text: str):
