@@ -41,7 +41,7 @@ def q(text) -> str:
 # Extra public free-subscription projects merged into v2ray.txt.
 # (name, raw url, cap; cap=0 means take everything parseable)
 EXTRA_SOURCES = [
-    ("nomorewalls", "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt", 0),
+    
     ("barry-far-trojan", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/trojan.txt", 200),
     ("barry-far-vless", "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Splitted-By-Protocol/vless.txt", 200),
 ]
